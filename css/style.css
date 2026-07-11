@@ -737,6 +737,8 @@ ul { list-style: none; }
   overflow: hidden;
   transition: var(--transition);
   text-align: center;
+  display: flex;
+  flex-direction: column;
 }
 .team-card:hover { border-color: var(--border-hover); transform: translateY(-6px); box-shadow: var(--shadow-glow); }
 
@@ -764,11 +766,11 @@ ul { list-style: none; }
   font-family: 'Courier New', Courier, monospace;
   margin-bottom: 10px;
 }
-.team-body { padding: 1.5rem; }
+.team-body { padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1; }
 .team-body h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
 .team-role { font-size: 0.8rem; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
 .team-bio { font-size: 0.825rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.2rem; }
-.team-links { display: flex; justify-content: center; gap: 0.75rem; }
+.team-links { display: flex; justify-content: center; gap: 0.75rem; margin-top: auto; }
 .team-link { padding: 0.4rem 0.9rem; background: var(--card); border: 1px solid var(--border); border-radius: 6px; font-size: 0.8rem; font-weight: 600; color: var(--subtext); transition: var(--transition); display: flex; align-items: center; gap: 0.3rem; }
 .team-link:hover { border-color: var(--border-hover); color: var(--primary); }
 
