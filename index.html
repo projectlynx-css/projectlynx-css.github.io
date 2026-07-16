@@ -20,6 +20,17 @@
 
   <canvas id="particles-canvas"></canvas>
 
+  <!-- POPUP MODAL -->
+  <div id="registration-popup" class="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close" id="close-popup-btn" aria-label="Close popup">&times;</button>
+      <div class="modal-icon">🚀</div>
+      <h2 class="modal-title">Sub Societies Registrations are open</h2>
+      <p class="modal-desc">Join your preferred sub-societies to collaborate, learn, and build awesome projects together.</p>
+      <a href="https://forms.gle/c9ZZwxV7AFaK1nMN8" target="_blank" rel="noopener noreferrer" class="btn btn-primary modal-btn">Register Now</a>
+    </div>
+  </div>
+
   <!-- NAVBAR -->
   <nav class="navbar" role="navigation" aria-label="Main navigation">
     <a href="index.html" class="nav-logo" aria-label="Project Lynx Home">
@@ -169,10 +180,10 @@
       <div class="event-card reveal"  data-event="2026-07-25T11:00:00">
         <div class="event-info">
           <div class="event-badge">Upcoming Event</div>
-          <h2>Yet to be announced</h2>
+          <h2>FLAIR TECH CAMP</h2>
           <div class="event-meta">
             <div class="event-meta-item"><span class="mi">📅</span> 25th July 2026</div>
-            <div class="event-meta-item"><span class="mi">🕚</span> 11:00 AM – 1:00 PM</div>
+            <div class="event-meta-item"><span class="mi">🕚</span> 11:00 AM – 5:00 PM</div>
             <div class="event-meta-item"><span class="mi">📍</span> Auditorium</div>
             <div class="event-meta-item"><span class="mi">🎟️</span> Open Registration</div>
           </div>
@@ -181,23 +192,13 @@
             <span class="topic-tag">Panel Discussion</span>
             <span class="topic-tag">Build a Startup in 60 Minutes</span>
           </div>
-          <div style="margin-top: 1rem;">
-            <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text);">Distinguished Guests</h3>
-            <ul style="color: var(--subtext); font-size: 0.9rem; list-style: none; padding: 0;">
-              <li style="margin-bottom: 0.25rem;">• <strong>Ahmed Rauf Essa</strong> – Founder & CEO, ARE Ventures & Telemart</li>
-              <li style="margin-bottom: 0.25rem;">• <strong>Saad Zuberi</strong> – CEO, LuckyOne Mall</li>
-              <li style="margin-bottom: 0.25rem;">• <strong>Saad Afridi</strong> – Founder & CEO, Scent & Stories</li>
-              <li style="margin-bottom: 0.25rem;">• <strong>Asad Aijaz</strong> – Influencer</li>
-              <li style="margin-bottom: 0.25rem;">• <strong>Irfan Malik</strong> – CEO, Xeven Solutions & Influencer</li>
-            </ul>
-          </div>
 
-          <a href="contact.html" class="btn btn-primary">Register Now →</a>
+          <a href="https://youthintelligentsia.org/flairtechcamp/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Register Now →</a>
         </div>
 
         <div class="event-visual">
           <div class="countdown-label">⏳ Event Countdown</div>
-          <img src="posters/soon.png" alt="Image in Progress">
+          <img src="posters/Flair.png" alt="Flair Tech Camp Poster">
           <div class="countdown" aria-live="polite" aria-label="Countdown to event">
             <div class="countdown-item">
               <span class="num" id="cd-days">00</span>
@@ -524,6 +525,30 @@
 
   // Update every second
   setInterval(updateCountdown, 1000);
+
+  // Popup management
+  const popup = document.getElementById("registration-popup");
+  const closeBtn = document.getElementById("close-popup-btn");
+
+  window.addEventListener("DOMContentLoaded", () => {
+    if (!sessionStorage.getItem("popup-closed")) {
+      setTimeout(() => {
+        popup.classList.add("active");
+      }, 500);
+    }
+  });
+
+  closeBtn.addEventListener("click", () => {
+    popup.classList.remove("active");
+    sessionStorage.setItem("popup-closed", "true");
+  });
+
+  popup.addEventListener("click", (e) => {
+    if (e.target === popup) {
+      popup.classList.remove("active");
+      sessionStorage.setItem("popup-closed", "true");
+    }
+  });
 </script>
 </body>
 
