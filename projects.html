@@ -63,6 +63,15 @@
     .project-card-full .project-body { flex: 1; display: flex; flex-direction: column; }
     .project-card-full .project-body .project-footer { margin-top: auto; padding-top: 1rem; display: flex; gap: 0.75rem; }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YOUR_MEASUREMENT_ID"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-YOUR_MEASUREMENT_ID');
+  </script>
 </head>
 <body>
 <canvas id="particles-canvas"></canvas>
