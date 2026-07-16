@@ -230,6 +230,47 @@
   </section>
 
 
+  <!-- CERTIFICATE VERIFICATION SECTION -->
+  <section class="section" id="certificates" aria-labelledby="certs-title">
+    <div class="section-inner">
+      <div class="text-center" style="margin-bottom: 3rem;">
+        <div class="section-label">Verify &amp; Download</div>
+        <h2 class="section-title" id="certs-title">Event Certificates</h2>
+        <p class="section-desc">Search and retrieve your official event participation and winning certificates using your details below.</p>
+      </div>
+
+      <div class="glass-card cert-search-container reveal" style="padding: 2.5rem; max-width: 800px; margin: 0 auto;">
+        <div class="cert-search-box" style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+          <input type="text" id="cert-search-input" placeholder="Enter Roll Number, Name, or Certificate ID..." style="flex: 1; min-width: 250px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.8rem 1.2rem; color: var(--text); outline: none; font-size: 0.95rem; transition: var(--transition);" />
+          <button id="cert-search-btn" class="btn btn-primary" style="padding: 0.8rem 2rem;">Search Certificate</button>
+        </div>
+
+        <div id="cert-results-container" style="display: none; overflow-x: auto;">
+          <table class="cert-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+            <thead>
+              <tr style="border-bottom: 2px solid var(--border); color: var(--primary);">
+                <th style="padding: 1rem 0.5rem; font-weight: 700;">Certificate ID</th>
+                <th style="padding: 1rem 0.5rem; font-weight: 700;">Name</th>
+                <th style="padding: 1rem 0.5rem; font-weight: 700;">Roll Number</th>
+                <th style="padding: 1rem 0.5rem; font-weight: 700;">Topic / Event</th>
+                <th style="padding: 1rem 0.5rem; font-weight: 700; text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="cert-table-body">
+              <!-- Dynamically populated rows -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="cert-message" style="text-align: center; color: var(--muted); padding: 1rem 0; font-size: 0.95rem;">
+          Enter your details above to search for your certificates.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
   <!-- TECHNICAL DOMAINS -->
   <section class="section" aria-labelledby="domains-title">
     <div class="section-inner">
@@ -547,6 +588,88 @@
     if (e.target === popup) {
       popup.classList.remove("active");
       sessionStorage.setItem("popup-closed", "true");
+    }
+  });
+
+  // Certificate Database & Search Functionality
+  const certificateDB = [
+    {
+      id: "LYNX-FLAIR-2026-001",
+      name: "Muhammad Daniyal",
+      rollNumber: "CS-2023-045",
+      topic: "Flair Tech Camp - Prompt Engineering",
+      fileUrl: "certificates/LYNX-FLAIR-2026-001.pdf"
+    },
+    {
+      id: "LYNX-FLAIR-2026-002",
+      name: "Aleena Rauf",
+      rollNumber: "CS-2024-012",
+      topic: "Flair Tech Camp - Documentation Lead",
+      fileUrl: "certificates/LYNX-FLAIR-2026-002.pdf"
+    },
+    {
+      id: "LYNX-FLAIR-2026-003",
+      name: "Basim Qureshi",
+      rollNumber: "CS-2023-089",
+      topic: "Flair Tech Camp - Vice President & Researcher",
+      fileUrl: "certificates/LYNX-FLAIR-2026-003.pdf"
+    }
+  ];
+
+  const searchInput = document.getElementById("cert-search-input");
+  const searchBtn = document.getElementById("cert-search-btn");
+  const resultsContainer = document.getElementById("cert-results-container");
+  const tableBody = document.getElementById("cert-table-body");
+  const certMessage = document.getElementById("cert-message");
+
+  function performSearch() {
+    const query = searchInput.value.trim().toLowerCase();
+    
+    if (query === "") {
+      resultsContainer.style.display = "none";
+      certMessage.style.display = "block";
+      certMessage.textContent = "Please enter your Roll Number, Name, or Certificate ID.";
+      certMessage.style.color = "var(--muted)";
+      return;
+    }
+
+    const matches = certificateDB.filter(cert => 
+      cert.id.toLowerCase().includes(query) ||
+      cert.name.toLowerCase().includes(query) ||
+      cert.rollNumber.toLowerCase().includes(query) ||
+      cert.topic.toLowerCase().includes(query)
+    );
+
+    tableBody.innerHTML = "";
+
+    if (matches.length > 0) {
+      matches.forEach(cert => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td style="padding: 1rem 0.5rem; font-weight: 600; color: var(--text);">${cert.id}</td>
+          <td style="padding: 1rem 0.5rem; color: var(--subtext);">${cert.name}</td>
+          <td style="padding: 1rem 0.5rem; color: var(--subtext);">${cert.rollNumber}</td>
+          <td style="padding: 1rem 0.5rem; color: var(--subtext);">${cert.topic}</td>
+          <td style="padding: 1rem 0.5rem; text-align: right;">
+            <a href="${cert.fileUrl}" download class="btn btn-secondary btn-sm" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;">Download</a>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+      resultsContainer.style.display = "block";
+      certMessage.style.display = "none";
+    } else {
+      resultsContainer.style.display = "none";
+      certMessage.style.display = "block";
+      certMessage.textContent = "No matching certificates found. Please verify your search terms.";
+      certMessage.style.color = "var(--primary)";
+    }
+  }
+
+  searchBtn.addEventListener("click", performSearch);
+  searchInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") {
+      performSearch();
     }
   });
 </script>

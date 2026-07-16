@@ -1161,3 +1161,21 @@ ul { list-style: none; }
   z-index: 1;
 }
 
+/* ===== CERTIFICATE TABLE STYLES ===== */
+.cert-table th, .cert-table td {
+  padding: 1rem 0.75rem;
+}
+.cert-table tr {
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+.cert-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+#cert-search-input:focus {
+  border-color: var(--primary);
+  background: rgba(0, 212, 255, 0.04);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+}
+
+
